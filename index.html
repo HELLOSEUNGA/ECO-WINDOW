@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco-Window | 지능형 에코 스마트 창호 솔루션</title>
+  <meta name="description" content="실내외 환경, 강우 및 대기질 데이터를 종합해 자연환기 가능 시간을 판단하고 창문을 자율 제어하며 그 이유를 설명하는 AIoT 스마트 창호 솔루션, 에코 윈도우(Eco-Window)">
+  
+  <!-- SEO OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Eco-Window | 지능형 에코 스마트 창호 솔루션">
+  <meta property="og:description" content="센서 데이터 연동 및 임베디드 자율 제어 기반의 냉난방 에너지 절감 솔루션">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- LANDING PAGE WRAPPER (proposal landing page content) - HIDDEN BY DEFAULT FOR DIRECT APP ENTRY -->
+  <div id="landing-page-wrap" style="display: none;">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="navbar-container">
+        <a href="#" class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 3V21" stroke="currentColor" stroke-width="2"/>
+            <path d="M3 12H21" stroke="currentColor" stroke-width="2"/>
+            <path d="M7 7C8.5 7.5 9.5 9 9.5 10.5C9.5 12 8.5 13.5 7 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M17 7C15.5 7.5 14.5 9 14.5 10.5C14.5 12 15.5 13.5 17 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Eco-Window</span>
+        </a>
+        <nav class="nav-menu">
+          <a href="#features" class="nav-link">핵심 기능</a>
+          <a href="#problem" class="nav-link">문제 정의</a>
+          <a href="#solution" class="nav-link">해결 방안</a>
+          <a href="#comparison" class="nav-link">차별점</a>
+          <a href="#architecture" class="nav-link">아키텍처</a>
+          <a href="#mvp-scope" class="nav-link">MVP 범위</a>
+        </nav>
+        <div class="nav-actions">
+          <button onclick="showAppDashboard()" class="btn btn-primary nav-cta" style="background: var(--accent-gradient);">대시보드로 돌아가기</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="tag-badge">스마트홈 메이커톤 MVP 출품작</div>
+          <h1 class="hero-title">자연 기후를 활용한<br>지능형 스마트 창호 시스템<br><span class="text-gradient">Eco-Window</span></h1>
+          <p class="hero-subtitle">실내외 환경, 강우 및 대기질 데이터를 종합해 자연환기 가능 시간을 판단하고, 창문을 자율 제어하며 그 이유를 설명하는 AIoT 스마트 창호 솔루션</p>
+          <div class="hero-buttons">
+            <button onclick="showAppDashboard()" class="btn btn-primary btn-lg pulse-animation" style="background: var(--accent-gradient);">대시보드로 돌아가기</button>
+          </div>
+          <div class="hero-stats-row">
+            <div class="hero-stat-item">
+              <span class="stat-num">4단계</span>
+              <span class="stat-label">자율 제어 프로세스</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="stat-num">Realtime</span>
+              <span class="stat-label">실시간 센서 연동</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="stat-num">Dual</span>
+              <span class="stat-label">AUTO/MANUAL 제어</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="stat-num">3가지</span>
+              <span class="stat-label">핵심 위험 대응</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-graphic">
+          <div class="window-illustration-box">
+            <!-- Interactive Smart Window SVG -->
+            <svg id="hero-window-svg" class="window-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0F2027"/>
+                  <stop offset="50%" stop-color="#203A43"/>
+                  <stop offset="100%" stop-color="#2C5364"/>
+                </linearGradient>
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="6" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+              <!-- Background wall -->
+              <rect width="400" height="400" rx="24" fill="url(#bg-grad)"/>
+              <!-- Sunlight ray effect -->
+              <path id="sun-ray" d="M -50 -50 L 250 200 L 150 250 Z" fill="#00f2fe" opacity="0.1" filter="url(#glow)"/>
+              
+              <!-- Outer Window Frame -->
+              <rect x="60" y="60" width="280" height="280" rx="8" stroke="#ffffff" stroke-width="6" fill="rgba(255,255,255,0.05)" />
+              <line x1="200" y1="60" x2="200" y2="340" stroke="#ffffff" stroke-width="4" />
+              
+              <!-- Left Fixed Glass / Pane -->
+              <rect x="70" y="70" width="120" height="260" fill="rgba(6, 214, 160, 0.15)" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+              <path d="M 85 100 L 140 290" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
+              
+              <!-- Right Sliding Pane (Animated) -->
+              <g id="sliding-pane" transform="translate(0, 0)">
+                <rect x="200" y="70" width="130" height="260" fill="rgba(0, 242, 254, 0.25)" stroke="#10B981" stroke-width="4" rx="4" />
+                <!-- Diagonal glass highlights -->
+                <path d="M 220 100 L 280 290" stroke="rgba(255,255,255,0.25)" stroke-width="2" />
+                <!-- Handle -->
+                <rect x="210" y="180" width="8" height="40" rx="4" fill="#ffffff" />
+              </g>
+
+              <!-- Embedded sensors icons floating -->
+              <g class="floating-sensor" transform="translate(30, 20)">
+                <circle cx="50" cy="80" r="18" fill="#1B263B" stroke="#10B981" stroke-width="2" filter="url(#glow)"/>
+                <path d="M46 76 H54 M46 80 H54 M48 84 H52" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                <text x="50" y="110" fill="#E0E1DD" font-size="10" font-family="Outfit" text-anchor="middle">DHT11 (실내)</text>
+              </g>
+              <g class="floating-sensor" transform="translate(300, 20)">
+                <circle cx="50" cy="80" r="18" fill="#1B263B" stroke="#00F2FE" stroke-width="2" filter="url(#glow)"/>
+                <!-- Raindrop icon -->
+                <path d="M50 72 C46 76 45 79 45 81 C45 84 47 86 50 86 C53 86 55 84 55 81 C55 79 54 76 50 72 Z" fill="#00F2FE"/>
+                <text x="50" y="110" fill="#E0E1DD" font-size="10" font-family="Outfit" text-anchor="middle">우적 센서</text>
+              </g>
+              <g class="floating-sensor" transform="translate(160, 280)">
+                <circle cx="40" cy="40" r="18" fill="#1B263B" stroke="#FFD166" stroke-width="2" filter="url(#glow)"/>
+                <!-- Gear icon for SG90 -->
+                <circle cx="40" cy="40" r="6" stroke="#FFD166" stroke-width="2" fill="none"/>
+                <path d="M40 30 V34 M40 46 V50 M30 40 H34 M46 40 H50" stroke="#FFD166" stroke-width="2"/>
+                <text x="40" y="70" fill="#E0E1DD" font-size="10" font-family="Outfit" text-anchor="middle">SG90 모터 (모델)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 한눈에 보는 핵심 기능 (Key Features) -->
+    <section id="features" class="features-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">한눈에 보는 핵심 기능</h2>
+          <p class="section-subtitle">Eco-Window가 제공하는 핵심 IoT 및 AI 가치</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🌧️</div>
+            <h3>강우 감지 자율 폐쇄</h3>
+            <p>우적 센서가 실시간으로 빗물을 감지하면 ESP32 제어기가 판단하여 1초 이내에 창문을 자동으로 닫아 침수를 방지합니다.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌪️</div>
+            <h3>기상 API 연동 강풍 제어</h3>
+            <p>외부 날씨 API와 연동하여 외부 풍속이 임계값을 초과하면 시스템이 자율적으로 창문을 닫아 강풍 피해를 방지합니다.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🍃</div>
+            <h3>자연 환기 & 냉방</h3>
+            <p>실내외 DHT11 온습도 센서 비교 분석을 통해 외부 온도가 실내보다 낮고 환기에 적합한 조건이면 자동으로 창문을 열어 에어컨 에너지를 절감합니다.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Decision Insight</h3>
+            <p>단순 조건문 판단에 그치지 않고, AI가 현재 환경 센서 데이터와 대기질 정보를 종합하여 현재 제어 상태와 권장 사항을 자연스러운 문장으로 피드백합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 문제 정의 섹션 (Problem Definition) -->
+    <section id="problem" class="problem-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">문제 정의</h2>
+          <p class="section-subtitle">원룸 및 1인 가구가 일상적으로 겪는 주거 환경 문제</p>
+        </div>
+        <div class="problem-grid-4">
+          <!-- Problem Card 1 -->
+          <div class="problem-card">
+            <div class="card-icon-box text-danger">🌧️</div>
+            <h3 class="card-title">부재 시 게릴라성 폭우 대처 불가</h3>
+            <p class="card-text">
+              1인 가구는 외출 시간이 길어 낮 시간 동안 갑작스러운 비가 내려도 창문을 닫을 수 없습니다. 열어두고 간 창문으로 빗물이 유입되면 실내가 침수되고 훼손되는 리스크가 큽니다.
+            </p>
+          </div>
+          <!-- Problem Card 2 -->
+          <div class="problem-card">
+            <div class="card-icon-box text-warning">😷</div>
+            <h3 class="card-title">미세먼지 급증 대응 지연</h3>
+            <p class="card-text">
+              실내 환기를 위해 창문을 열어두었으나, 낮 동안 미세먼지 수치가 급격히 악화되는 경우 이에 대응하지 못하여 실내 공기가 오염되는 문제가 발생합니다.
+            </p>
+          </div>
+          <!-- Problem Card 3 -->
+          <div class="problem-card">
+            <div class="card-icon-box text-mint">💸</div>
+            <h3 class="card-title">불필요한 냉방 전력 과소비</h3>
+            <p class="card-text">
+              초여름 밤이나 이른 아침처럼 실외 기온이 실내 기온보다 시원하여 자연 환기만으로도 충분한 상황임에도, 창문이 닫힌 채 에어컨이 가동되어 전력이 낭비됩니다.
+            </p>
+          </div>
+          <!-- Problem Card 4 -->
+          <div class="problem-card">
+            <div class="card-icon-box text-primary">🔩</div>
+            <h3 class="card-title">기존 스마트 창호의 설치 한계</h3>
+            <p class="card-text">
+              현재 출시된 자동식 창호 시스템은 제품 가격이 높고 대대적인 창틀 교체 시공이 필요해, 전월세 위주의 원룸이나 기존 주택에는 적용하기 어렵습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Eco-Window 해결방안 (Eco-Window Solution) -->
+    <section id="solution" class="solution-section">
+      <div class="section-container">
+        <div class="solution-wrapper">
+          <div class="solution-image-placeholder">
+            <div class="visual-box">
+              <h3>Retrofit Smart Kit</h3>
+              <p>기존 창호 프레임에 탈부착 가능한 소형 기어 모듈 및 센서 키트(MVP 단계에서는 SG90 서보모터로 개념 검증 수행)</p>
+              <div class="pulse-ring"></div>
+            </div>
+          </div>
+          <div class="solution-text">
+            <div class="tag-badge">해결 방안</div>
+            <h2 class="section-title" style="text-align:left; margin-bottom:20px;">기존 창호를 그대로 사용하는<br><span class="text-gradient">리트로핏(Retrofit) 자율 창호</span></h2>
+            <p class="solution-paragraph">
+              Eco-Window는 창호 자체를 교체하는 큰 시공 없이, 기존 미닫이창에 쉽게 부착할 수 있는 <strong>모듈형 센서·모터 키트</strong>와 <strong>웹 대시보드</strong>를 통해 주거 환경을 개선합니다.
+            </p>
+            <p class="solution-paragraph">
+              거주자가 외출하여 부재중이더라도 시스템이 실내외 환경 데이터를 분석하고, 비가 오거나 미세먼지가 심하면 창문을 자동으로 닫으며, 환기에 최적화된 시원한 날씨에는 환기를 시키는 자율 지능형 제어 방식을 제공합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 사용자 시나리오 (User Scenarios) -->
+    <section id="scenarios" class="scenarios-section bg-offset">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">5가지 핵심 제어 시나리오</h2>
+          <p class="section-subtitle">다양한 환경 변화에 맞춰 대시보드와 하드웨어가 연동되는 제어 시나리오</p>
+        </div>
+        <div class="scenarios-timeline">
+          <div class="scenario-timeline-item">
+            <div class="s-time">시나리오 1</div>
+            <div class="s-detail">
+              <h4>🌧/🌧️ 갑작스러운 게릴라성 호우</h4>
+              <p>외출 중 우적 센서에 빗방울이 감지되는 순간, 인터넷 끊김 상황에서도 로컬 ESP32의 1순위 안전 규칙이 우선 실행되어 즉시 창문을 완전히 닫습니다.</p>
+            </div>
+          </div>
+          <div class="scenario-timeline-item">
+            <div class="s-time">시나리오 2</div>
+            <div class="s-detail">
+              <h4>🌪/🌪️ 외부 강풍 감지</h4>
+              <p>강풍이 불어 날씨 API를 통해 강풍 정보(풍속 10m/s 이상)가 전달되면 안전을 위해 즉시 창문을 닫습니다.</p>
+            </div>
+          </div>
+          <div class="scenario-timeline-item">
+            <div class="s-time">시나리오 3</div>
+            <div class="s-detail">
+              <h4>😷 실외 미세먼지 농도 악화</h4>
+              <p>실외 대기질 API 수치가 ‘나쁨’ 상태로 진입하면, 대기질 API 기반 4순위 자동제어 규칙에 따라 창문을 완전히 닫습니다.</p>
+            </div>
+          </div>
+          <div class="scenario-timeline-item">
+            <div class="s-time">시나리오 4</div>
+            <div class="s-detail">
+              <h4>🍃 늦여름 새벽 자연냉방 환기</h4>
+              <p>비와 미세먼지가 없으며, 실외 기온이 실내 기온보다 시원하고 실내가 환기 필요 온도(24°C 이상)일 때, 창문을 90도 열어 자연풍으로 내부를 냉각합니다.</p>
+            </div>
+          </div>
+          <div class="scenario-timeline-item">
+            <div class="s-time">시나리오 5</div>
+            <div class="s-detail">
+              <h4>☀️ 외부 폭염 차단</h4>
+              <p>외부 온도가 실내보다 높을 경우, 환기를 시키면 오히려 더운 바람이 들어오므로 문을 닫아두고 AC 냉방 효율을 유지합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 기존 방식과의 차별점 (Comparison Table) -->
+    <section id="comparison" class="comparison-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">기존 방식과의 차별점</h2>
+          <p class="section-subtitle">기존 주거환경 제어 솔루션 대비 Eco-Window의 특장점</p>
+        </div>
+        
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>비교 항목</th>
+                <th>일반 수동 창문</th>
+                <th>단순 원격제어 창문</th>
+                <th class="accent-th">Eco-Window (본 솔루션)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>원격 제어</strong></td>
+                <td>❌ 불가능 (현장 제어만 가능)</td>
+                <td>🟢 가능 (앱으로 제어)</td>
+                <td class="accent-td">🟢 실시간 웹 원격제어</td>
+              </tr>
+              <tr>
+                <td><strong>환경 변화 대응</strong></td>
+                <td>❌ 대응 불가</td>
+                <td>⚠️ 사용자가 직접 판단하고 닫아야 함</td>
+                <td class="accent-td">🟢 로컬 센서 및 API 연동 자동 닫힘</td>
+              </tr>
+              <tr>
+                <td><strong>실내외 온도 비교 환기</strong></td>
+                <td>❌ 사용자 감각에 의존</td>
+                <td>❌ 직접 온도 비교해야 함</td>
+                <td class="accent-td">🟢 실내/실외 듀얼 DHT11 자동 판단</td>
+              </tr>
+              <tr>
+                <td><strong>AI 의사결정 브리핑</strong></td>
+                <td>❌ 없음</td>
+                <td>❌ 센서 값 수치만 나열</td>
+                <td class="accent-td">🟢 제어 사유 자연어 분석 브리핑</td>
+              </tr>
+              <tr>
+                <td><strong>기존 창틀 설치 방식</strong></td>
+                <td>-</td>
+                <td>⚠️ 창틀 전면 시공 교체 (비쌈)</td>
+                <td class="accent-td">🟢 DIY 리트로핏 부착식 모듈 (저렴)</td>
+              </tr>
+              <tr>
+                <td><strong>네트워크 다운 시 안전성</strong></td>
+                <td>-</td>
+                <td>❌ 제어 명령 불가 및 정지</td>
+                <td class="accent-td">🟢 ESP32 로컬 규칙 우적 차단 유지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 시스템 아키텍처 섹션 (System Architecture) -->
+    <section id="architecture" class="architecture-section bg-offset">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">시스템 아키텍처</h2>
+          <p class="section-subtitle">네트워크 장애 및 클라우드 지연 시에도 안전 제어가 유지되는 5단계 데이터 흐름</p>
+        </div>
+        
+        <!-- Flow chart (5 Stages) -->
+        <div class="architecture-flow-5">
+          <!-- Stage 1 -->
+          <div class="flow-step-5">
+            <div class="step-num">01</div>
+            <h4 class="step-title">환경 데이터 수집</h4>
+            <p class="step-desc">
+              물리 센서 데이터와 가상 외부 환경 API 데이터를 상시 수집합니다.
+            </p>
+            <ul class="step-details">
+              <li>실내 DHT11 온습도 센서 (로컬)</li>
+              <li>실외 DHT11 온습도 센서 (로컬)</li>
+              <li>아날로그 우적 센서 (로컬)</li>
+              <li>GL5528 조도 센서 (로컬)</li>
+              <li>외부 대기질 및 날씨 API (클라우드)</li>
+            </ul>
+          </div>
+          
+          <div class="flow-arrow">➔</div>
+
+          <!-- Stage 2 -->
+          <div class="flow-step-5 highlighted-step">
+            <div class="step-num">02</div>
+            <h4 class="step-title">ESP32 안전 제어</h4>
+            <p class="step-desc">
+              우적 감지와 같은 긴급 안전 규칙은 외부 서버 연결 없이 <strong>ESP32 MCU에서 로컬로 즉시 처리</strong>합니다.
+            </p>
+            <ul class="step-details">
+              <li>ESP32 DevKitC 제어</li>
+              <li>우적 감지 즉시 폐쇄 (로컬 규칙)</li>
+              <li>인터넷 오프라인 시 작동 보장</li>
+              <li>SSD1306 OLED 상태 표기</li>
+            </ul>
+          </div>
+
+          <div class="flow-arrow">➔</div>
+
+          <!-- Stage 3 -->
+          <div class="flow-step-5">
+            <div class="step-num">03</div>
+            <h4 class="step-title">Firebase 실시간 동기화</h4>
+            <p class="step-desc">
+              클라우드를 통해 하드웨어 상태값 및 사용자 원격 명령을 초저지연 동기화합니다.
+            </p>
+            <ul class="step-details">
+              <li>Firebase Realtime DB</li>
+              <li>센서 로깅 노드 업데이트</li>
+              <li>수동 제어 각도 명령 동기화</li>
+              <li>API 수신 데이터 중계</li>
+            </ul>
+          </div>
+
+          <div class="flow-arrow">➔</div>
+
+          <!-- Stage 4 -->
+          <div class="flow-step-5">
+            <div class="step-num">04</div>
+            <h4 class="step-title">AI 추천 및 설명</h4>
+            <p class="step-desc">
+              센서 정보와 기상 데이터를 종합하여 최적의 추천과 제어 이유를 자연어로 설명합니다.
+            </p>
+            <ul class="step-details">
+              <li>환기 추천 여부 판정</li>
+              <li>현재 창문 제어 사유 브리핑</li>
+              <li>comfort 편의성 분석</li>
+            </ul>
+          </div>
+
+          <div class="flow-arrow">➔</div>
+
+          <!-- Stage 5 -->
+          <div class="flow-step-5">
+            <div class="step-num">05</div>
+            <h4 class="step-title">웹 대시보드</h4>
+            <p class="step-desc">
+              HTML/CSS/JS 기반 UI에서 모니터링, 모드 제어 및 AI 분석 카드를 제공합니다.
+            </p>
+            <ul class="step-details">
+              <li>실시간 센서 라인 트렌드</li>
+              <li>AUTO / MANUAL 모드 전환</li>
+              <li>AI Decision Insight 카드</li>
+              <li>원격 서보 각도 제어</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AI 의사결정 구조 (AI Decision Insight) -->
+    <section id="ai-decision" class="ai-decision-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">AI 의사결정 구조 및 우선순위</h2>
+          <p class="section-subtitle">로컬 임베디드 안전 규칙(Hard Rule)과 AI 추천 분석의 조화로운 연동 체계</p>
+        </div>
+
+        <div class="ai-logic-grid">
+          <div class="ai-logic-rules">
+            <h3>제어 우선순위 체계 (Priority Rule Set)</h3>
+            <div class="rule-priority-list">
+              <div class="priority-item">
+                <span class="p-badge p-1">1순위</span>
+                <div class="p-info">
+                  <strong>비 감지 (ESP32 로컬 우적센서)</strong>
+                  <p>인터넷 및 AUTO/MANUAL 상태와 관계없이 강제 폐쇄</p>
+                </div>
+              </div>
+              <div class="priority-item">
+                <span class="p-badge p-2">2순위</span>
+                <div class="p-info">
+                  <strong>API 오프라인 안전 대기</strong>
+                  <p>AUTO 모드에서는 자동 개방을 보류하고 창문 폐쇄 유지. MANUAL 모드에서는 경고 후 수동조작 가능 (단, 비가 감지되면 수동 개방 차단).</p>
+                </div>
+              </div>
+              <div class="priority-item">
+                <span class="p-badge p-3">3순위</span>
+                <div class="p-info">
+                  <strong>강풍 (날씨 API)</strong>
+                  <p>날씨 API 온라인 상태에서 강풍 감지 시 강제 폐쇄</p>
+                </div>
+              </div>
+              <div class="priority-item">
+                <span class="p-badge p-4">4순위</span>
+                <div class="p-info">
+                  <strong>미세먼지 (대기질 API)</strong>
+                  <p>대기질 API에서 나쁨 이상이면 자동 폐쇄</p>
+                </div>
+              </div>
+              <div class="priority-item">
+                <span class="p-badge p-5">5순위</span>
+                <div class="p-info">
+                  <strong>자연환기 (온습도 센서 비교)</strong>
+                  <p>API 온라인, 비·강풍·미세먼지 이상 없음, 외부 온도가 실내보다 낮으면 자동 개방</p>
+                </div>
+              </div>
+              <div class="priority-item">
+                <span class="p-badge p-6">6순위</span>
+                <div class="p-info">
+                  <strong>평상시 유지 또는 수동 개폐</strong>
+                  <p>AUTO에서는 냉기 보존을 위해 폐쇄. MANUAL에서는 안전 조건 확인 후 사용자 명령 적용</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-logic-insight-box">
+            <div class="insight-card-header">
+              <span class="ai-sparkle">✦</span>
+              <h4>AI Decision Insight 가상 생성 프로세스</h4>
+            </div>
+            <p class="insight-desc">
+              클라우드 백엔드에서는 실내외 DHT11 온습도 2채널 값, CDS 조도 수치, 강우 센서 트리거 상태, 대기질 API 등 총 6가지 파라미터를 분석합니다.
+            </p>
+            <div class="example-box">
+              <div class="example-label">AI가 출력하는 실시간 요약 브리핑 예시</div>
+              <div class="example-text">
+                "현재 외부 온도는 실내보다 3.2°C 낮고 비가 감지되지 않았으며, 미세먼지 상태도 좋음입니다. 에어컨 사용을 줄이기 위해 30분간 자연환기를 권장합니다."
+              </div>
+            </div>
+            <div class="extension-note">
+              <strong>추후 확장 설계:</strong> 누적된 거주자의 수동 제어 기록(환기 빈도, 선호 실내 온도)을 데이터베이스에 적재하여, 개인별 생활 유형에 맞춤화된 자연 환기 개폐 임계값을 스스로 수정하는 편의성 맞춤 학습 기능으로 진화할 예정입니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 하드웨어 구성 및 핀 배선표 (Hardware & Pin Map) -->
+    <section id="hardware-spec" class="hardware-section bg-offset">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">하드웨어 구성 및 핀 배선표</h2>
+          <p class="section-subtitle">실제 기기 배선 실수를 방지하는 핀 맵 가이드 (미세먼지 센서는 제외, 듀얼 DHT11 적용)</p>
+        </div>
+
+        <div class="hw-disclaimer">
+          ⚠️ <strong>중요 알림</strong>: 메이커톤 MVP 기기 제작 단계에서는 소형 <strong>SG90 서보모터</strong>와 <strong>ESP32</strong> 기반의 <strong>축소 모형</strong>으로 창호 자동 개폐 원리를 검증합니다. 실제 상용 제품화 단계에서는 대형 창호 하중을 감당할 수 있는 <strong>고토크 기어드 모터 및 리니어 액추에이터</strong>를 스펙에 적용합니다.
+        </div>
+
+        <table class="pin-map-table">
+          <thead>
+            <tr>
+              <th>부품 구분</th>
+              <th>부품 명칭 및 스펙</th>
+              <th>ESP32 MCU 연결 핀</th>
+              <th>신호 유형 (Signal)</th>
+              <th>역할 및 상세 정보</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Input (입력)</strong></td>
+              <td>실내 DHT11 온습도 센서</td>
+              <td class="pin-highlight">GPIO 4</td>
+              <td>디지털 입력 (1-Wire)</td>
+              <td>실내 내부 온도/습도 계측</td>
+            </tr>
+            <tr>
+              <td><strong>Input (입력)</strong></td>
+              <td>실외 DHT11 온습도 센서</td>
+              <td class="pin-highlight">GPIO 16</td>
+              <td>디지털 입력 (1-Wire)</td>
+              <td>실외 바깥 온도/습도 계측</td>
+            </tr>
+            <tr>
+              <td><strong>Input (입력)</strong></td>
+              <td>우적 센서 (Raindrop Sensor)</td>
+              <td class="pin-highlight">GPIO 35 (ADC1)</td>
+              <td>아날로그 입력 (ADC)</td>
+              <td>창 표면 빗물 전압 감지 (빗방울 감지)</td>
+            </tr>
+            <tr>
+              <td><strong>Input (입력)</strong></td>
+              <td>GL5528 조도 센서 (CDS)</td>
+              <td class="pin-highlight">GPIO 34 (ADC1)</td>
+              <td>아날로그 입력 (ADC)</td>
+              <td>외부 빛 밝기 계측으로 밤낮 식별</td>
+            </tr>
+            <tr>
+              <td><strong>Input (입력)</strong></td>
+              <td>외부 대기질 및 날씨 API</td>
+              <td class="pin-highlight">- (클라우드 연동)</td>
+              <td>Wi-Fi Cloud Sync</td>
+              <td>공공데이터 미세먼지(PM2.5) 및 강풍 수치 클라우드 연동</td>
+            </tr>
+            <tr>
+              <td><strong>Output (출력)</strong></td>
+              <td>SG90 서보모터 (검증 장치용)</td>
+              <td class="pin-highlight">GPIO 18</td>
+              <td>디지털 출력 (PWM)</td>
+              <td>축소 모형 창호의 개폐 0° ~ 90° 물리 회전 시뮬레이션</td>
+            </tr>
+            <tr>
+              <td><strong>Output (출력)</strong></td>
+              <td>SSD1306 0.96" OLED 디스플레이</td>
+              <td class="pin-highlight">GPIO 21(SDA), 22(SCL)</td>
+              <td>I2C 직렬 통신</td>
+              <td>장치의 IP 주소, 센서 상태 및 개폐율 로컬 출력</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. 안전 및 상용화 고려사항 (Safety & Commercialization) -->
+    <section id="safety-notes" class="safety-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">안전 및 상용화 고려사항</h2>
+          <p class="section-subtitle">실제 기존 주택에 제품화하여 설치하기 위해 필수적인 안전 보완 대책</p>
+        </div>
+
+        <div class="safety-grid">
+          <div class="safety-card">
+            <h4>🖐️ 손 끼임 방지 안전 모터 제어</h4>
+            <p>모터 전류 모니터링을 통해 평소보다 급격한 전류 상승이 있거나 부하가 발생하면 장애물 혹은 인체 끼임으로 감지하여 즉시 모터 작동을 정지하고 경보를 울립니다.</p>
+          </div>
+          <div class="safety-card">
+            <h4>🔌 정전 및 비상 시 수동 제어 클러치</h4>
+            <p>화재, 정전 등으로 전원 공급이 끊기거나 시스템 오동작이 발생할 시 전자기 클러치가 해제되어 물리적인 힘으로 손쉽게 창문을 열고 탈출할 수 있도록 비상 릴리즈 메커니즘을 적용합니다.</p>
+          </div>
+          <div class="safety-card">
+            <h4>🏁 리미트 스위치 장착</h4>
+            <p>창문의 양 끝단(완전 개방/완전 폐쇄 위치)에 물리적인 마이크로 리미트 스위치를 배치하여, 모터 오버런으로 인한 부품 파손 및 전선 꼬임을 방지합니다.</p>
+          </div>
+          <div class="safety-card">
+            <h4>🚨 외출 모드 방범 개방 제한</h4>
+            <p>보안이 취약한 원룸 저층 가구의 방범을 위해, 외출 모드 작동 시에는 환기 중이더라도 창문의 최대 개방 범위를 성인의 손이 들어오지 못할 각도(15도 이내)로 제한 제어합니다.</p>
+          </div>
+        </div>
+        
+        <div class="safety-summary-box">
+          💡 <strong>메이커톤 개발 가이드</strong>: 본 메이커톤 MVP에서는 창문의 핵심 개폐 로직과 센서 데이터 정밀 전달을 중심적으로 검증하며, 위의 하드웨어적 전류 센싱 차단 및 물리 클러치 탈부착 기구 등은 실제 상용 론칭 및 금형 제작 단계에서 구체적으로 반영될 예정입니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. MVP 구현 범위 (MVP Scope) -->
+    <section id="mvp-scope" class="mvp-scope-section bg-offset">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">이번 메이커톤에서 실제로 구현하는 범위</h2>
+          <p class="section-subtitle">본 대회의 MVP 범위와 향후 상용화 단계의 기능 범위를 현실성 있게 구분하여 제시합니다.</p>
+        </div>
+
+        <div class="mvp-comparison-grid">
+          <div class="mvp-column">
+            <div class="mvp-column-header mvp-current">이번 메이커톤 구현 범위 (MVP)</div>
+            <div class="mvp-column-content">
+              <ul class="mvp-checklist">
+                <li class="checked">축소형 미닫이 창호 구조 모형 제작</li>
+                <li class="checked">ESP32 MCU를 통한 실내/실외 듀얼 DHT11 센서 제어</li>
+                <li class="checked">우적 센서 아날로그 전압 계측 및 빗물 감지 처리 (로컬)</li>
+                <li class="checked">GL5528 조도 센서 기반 밤낮 상태 로직 판정 (로컬)</li>
+                <li class="checked">SG90 서보모터로 각도 조작 (0° 닫힘 ↔ 90° 열림)</li>
+                <li class="checked">SSD1306 0.96인치 OLED 실시간 상태 텍스트 시각화</li>
+                <li class="checked">Firebase Realtime Database 연동 및 데이터 패킷 수집</li>
+                <li class="checked">웹 뷰포트에서 센서 상태 확인 및 AUTO / MANUAL 상태 전환</li>
+                <li class="checked">센서 조건에 따른 제어 이유 템플릿 생성</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mvp-column">
+            <div class="mvp-column-header mvp-future">향후 상용화 단계 확장 범위 (Future)</div>
+            <div class="mvp-column-content">
+              <ul class="mvp-checklist">
+                <li class="future">대용량 창호 구동을 위한 고토크 기어드 모터 적용</li>
+                <li class="future">모터 과전류 감지를 통한 장애물/손끼임 방지 센싱</li>
+                <li class="future">물리적 오버헤드 억제를 위한 양 끝단 리미트 스위치</li>
+                <li class="future">백엔드 기반 OpenAI API 연결 및 실시간 자연어 분석 브리핑</li>
+                <li class="future">사용자 제어 기록 데이터 기반 개인화 추천 및 학습 패턴 탑재</li>
+                <li class="future">실제 거주 환경 전력 계측 모듈 설치 및 전력 절감률 실증</li>
+                <li class="future">일반 섀시 창틀에 바로 장착 가능한 모듈형 브래킷 금형 설계</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. 비즈니스 모델과 확장 가능성 (Business Model & Extensibility) -->
+    <section id="business" class="business-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">비즈니스 모델 및 확장 가능성</h2>
+          <p class="section-subtitle">원룸 및 1인 가구의 니즈에 부합하는 타깃 지향적 사업화 전략</p>
+        </div>
+
+        <div class="business-grid">
+          <div class="business-card">
+            <div class="card-icon-box text-primary">🎯</div>
+            <h3 class="card-title">초기 핵심 고객 (Target Segment)</h3>
+            <ul class="business-list">
+              <li><strong>원룸 및 오피스텔 1인 가구</strong>: 대형 시공을 할 수 없는 세입자이며, 직장 출근으로 낮 동안 집이 오래 빌 때 환기 관리를 원하는 고객.</li>
+              <li><strong>반려동물 양육 가구</strong>: 집에 홀로 남아 있는 강아지나 고양이의 호흡기 건강을 위해 미세먼지와 급격한 온습도 변화에 원격/자율 환기를 해주고 싶은 거주자.</li>
+              <li><strong>노후 가구 리트로핏 희망자</strong>: 큰 창호 인테리어 비용을 지출하지 않고 기존 창문에 편하게 IoT 자율 기능을 심고 싶어 하는 일반 고객.</li>
+            </ul>
+          </div>
+
+          <div class="business-card">
+            <div class="card-icon-box text-mint">💰</div>
+            <h3 class="card-title">초기 수익 구조 (Revenue Model)</h3>
+            <ul class="business-list">
+              <li><strong>스마트 리모델링 DIY 키트 판매</strong>: 브래킷, ESP32 메인 제어 허브, 센서팩, 구동형 모터를 포함한 간편 조립형 패키지 하드웨어 일시불 판매.</li>
+              <li><strong>기본 웹 원격제어 무료 제공</strong>: 센서 모니터링 및 시나리오 제어, 기기 설정 기능은 하드웨어 기본 스펙으로 상시 무상 제공.</li>
+              <li><strong>구독형 스마트 리포트 솔루션 (향후)</strong>: 장기 실내 대기질 정보 분석 리포트 제공, 맞춤형 쾌적 온도 학습 패턴 분석, AI 프리미엄 환기 스케줄러 기능을 월 구독 유료 모델로 제공 예정.</li>
+            </ul>
+          </div>
+
+          <div class="business-card">
+            <div class="card-icon-box text-accent">🚀</div>
+            <h3 class="card-title">장기 확장 계획 (Roadmap)</h3>
+            <ul class="business-list">
+              <li><strong>스마트홈 리트로핏 시장 확장</strong>: 일반 소규모 세대를 넘어 아파트 단지 리모델링 사업 연계 등 보급형 솔루션으로 입지 다지기.</li>
+              <li><strong>B2B 건설사 및 빌딩 관제 협업</strong>: 신축 오피스텔 제로에너지 건축물 인증을 타깃으로 하는 건설사 대상 빌딩용 임베디드 창호 시스템 납품 판로 마련.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. 기대효과 및 향후 실증 계획 (ESG & Future Validation Roadmap) -->
+    <section id="esg" class="esg-section bg-offset">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">기대효과 및 향후 실증 계획</h2>
+          <p class="section-subtitle">에코 윈도우 솔루션이 주거지와 사회에 기여하는 실질적인 ESG 가치</p>
+        </div>
+
+        <div class="esg-grid">
+          <div class="esg-column">
+            <div class="esg-col-header">
+              <span class="esg-letter text-mint">E</span>
+              <h4>Environment (환경)</h4>
+            </div>
+            <p>
+              자연 환기가 가능한 시원한 외부 기류를 알아채어 에어컨 대신 활용함으로써, 가구당 전력 피크 사용량을 일부 줄일 수 있는 친환경 대안이 될 것입니다. 실질적인 연간 탄소발자국 및 냉방 전력 절감률은 향후 실주거 환경 실증 실험을 통해 객관적 데이터로 입증할 계획입니다.
+            </p>
+          </div>
+          <div class="esg-column">
+            <div class="esg-col-header">
+              <span class="esg-letter text-blue">S</span>
+              <h4>Social (사회)</h4>
+            </div>
+            <p>
+              갑작스러운 돌발 비, 미세먼지 급증 등 외부 기상 급변에 대처가 느린 1인 가구, 직장인 가구 및 취약계층의 주거 환경 편의를 돕고, 거주자 부재 시 빗물 유입이나 방치로 인한 주거 내부 위생 및 안전망 형성에 간접적으로 기여합니다.
+            </p>
+          </div>
+          <div class="esg-column">
+            <div class="esg-col-header">
+              <span class="esg-letter text-warning">G</span>
+              <h4>Governance (지배구조)</h4>
+            </div>
+            <p>
+              센서 및 제어 기록은 필요한 범위에서 저장하고 접근 권한을 관리하며 데이터 보호를 우선합니다. 보안 침해 리스크 방지를 위해 장치와 제안 인프라 구조의 암호화 및 액세스 권한 분배 설계를 투명하게 고수하겠습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- ESG Savings Calculator Component -->
+        <div class="calculator-container" style="margin-top: 50px;">
+          <h3 class="calc-title">에너지 절감 가능성 시뮬레이터 (Simulation Model)</h3>
+          <p class="calc-subtitle">
+            ※ 본 계산은 냉방 기기 평균 효율과 환기 대체 사용 시간을 기반으로 한 예측 가상 시뮬레이션입니다. 주거 단열 구조, 실외 바람의 풍향, 날씨에 따라 실질 효과는 변동될 수 있습니다.
+          </p>
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-group">
+                <label for="calc-hours">하루 평균 에어컨 사용 시간 (시간)</label>
+                <input type="number" id="calc-hours" value="6" min="1" max="24">
+              </div>
+              <div class="input-group">
+                <label for="calc-replace">자연환기(에코윈도우) 대체 가능 시간 (시간)</label>
+                <input type="number" id="calc-replace" value="2" min="1" max="10">
+              </div>
+              <button onclick="calculateEsg()" class="btn btn-mint btn-full">절감 가능성 예측</button>
+            </div>
+            <div class="calc-results">
+              <div class="result-item">
+                <span class="result-label">예상 냉방 전력 대체 절감 비율</span>
+                <span id="res-percent" class="result-val text-mint">33.3%</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">가상 절감 전력량 (월 기준)</span>
+                <span id="res-power" class="result-val text-blue">36.0 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">가상 탄소 절감 효과 (CO₂ 환산 - 시뮬레이션 가정값)</span>
+                <span id="res-carbon" class="result-val text-gradient">연간 약 20.7 kg CO₂ 저감</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. 실시간 대시보드 데모 (Live Dashboard) -->
+    <section class="cta-section">
+      <div class="cta-container">
+        <h2 class="cta-title">실시간 스마트 관제 대시보드 시뮬레이터</h2>
+        <p class="cta-desc">
+          센서 환경 변수와 강풍 수치를 직접 가상으로 조절하며, 
+          안전 규칙 우선순위와 AI Decision Insight가 유기적으로 창호를 개폐하고 설명하는 과정을 체험해 보세요.
+        </p>
+        <button onclick="showAppDashboard()" class="btn btn-primary btn-lg pulse-animation" style="background: var(--accent-gradient); margin-right: 12px;">
+          대시보드로 돌아가기
+        </button>
+      </div>
+    </section>
+
+    <!-- 15. 팀 및 프로젝트 정보 (Footer) -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <span class="footer-logo">Eco-Window</span>
+          <p class="footer-tagline">지능형 자율 제어 스마트 창호 솔루션</p>
+        </div>
+        <div class="footer-team-info">
+          <p><strong>스마트홈 메이커톤 출품 프로젝트</strong></p>
+          <p id="footer-univ-team">부경대학교 부산야호팀</p>
+          <p id="footer-team-members">팀장: 이승아 · 팀원 2 : 안도규 · 팀원 3 : 박민지</p>
+          <p>© 2026 Eco-Window Project. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       SUBMISSION 2 DEMO APP VIEW CONTAINER (VISIBLE BY DEFAULT)
+       ========================================== -->
+  <div id="demo-app-container" style="display: block;">
+    
+    <!-- Presentation badge overlay -->
+    <div id="presentation-badge" class="presentation-badge" style="display: none;">
+      <span id="presentation-badge-text">시연이 진행 중입니다...</span>
+      <button onclick="stopDemoPresentation()" class="btn-stop-presentation">중지</button>
+    </div>
+
+    <!-- Main App Shell -->
+    <div id="app-shell" class="app-shell" style="display: flex;">
+      <!-- App Header -->
+      <header class="app-header">
+        <div class="app-header-left">
+          <span class="app-logo">Eco-Window Smart Home</span>
+          <!-- Desktop navigation links (hidden on mobile) -->
+          <div class="app-desktop-nav">
+            <button class="desk-nav-item active" id="desk-nav-home" onclick="appSwitchTab('home')">홈 대시보드</button>
+            <button class="desk-nav-item" id="desk-nav-control" onclick="appSwitchTab('control')">창호 제어</button>
+            <button class="desk-nav-item" id="desk-nav-ai" onclick="appSwitchTab('ai')">AI 환기 추천</button>
+            <button class="desk-nav-item" id="desk-nav-report" onclick="appSwitchTab('report')">에너지 리포트</button>
+            <button class="desk-nav-item" id="desk-nav-settings" onclick="appSwitchTab('settings')">설정</button>
+          </div>
+        </div>
+        <div class="app-header-right" style="display: flex; gap: 8px; align-items: center;">
+          <!-- 60초 시연 시작 버튼 -->
+          <button id="btn-demo-presentation" onclick="toggleDemoPresentation()" class="btn btn-xs btn-primary" style="background: linear-gradient(135deg, #FF007F 0%, #FF5A5F 100%); border: none; font-weight: 700; box-shadow: 0 0 10px rgba(255, 90, 95, 0.4);">
+            ▶ 60초 시연 시작
+          </button>
+          <button onclick="showLandingPage()" class="btn btn-xs btn-outline-primary" style="border-color: rgba(16, 185, 129, 0.4); color: #10B981; font-weight: 600;">
+            서비스 소개 보기
+          </button>
+        </div>
+      </header>
+
+      <!-- App Body (Responsive Layout) -->
+      <main class="app-main">
+        
+        <!-- Panel 1: Live Visualizer & Manual control (Always visible on desktop, tabbed on mobile) -->
+        <section id="app-visualizer-panel" class="app-panel visualizer-panel">
+          <div class="app-card visual-card">
+            <h3 class="card-title">실시간 창호 시각화 (Live State)</h3>
+            
+            <!-- Visual Window Frame -->
+            <div class="window-canvas-container">
+              <!-- Raindrop animation overlay -->
+              <div id="app-rain-overlay" class="rain-overlay" style="display: none;"></div>
+              
+              <div class="app-window-frame">
+                <!-- Blind slats overlay -->
+                <div id="app-blinds-overlay" class="blinds-overlay blinds-open">
+                  <div class="blind-slat"></div>
+                  <div class="blind-slat"></div>
+                  <div class="blind-slat"></div>
+                  <div class="blind-slat"></div>
+                  <div class="blind-slat"></div>
+                  <div class="blind-slat"></div>
+                  <div class="blind-slat"></div>
+                  <div class="blind-slat"></div>
+                </div>
+                
+                <div class="app-window-glass-bg"></div>
+                
+                <!-- Fixed pane -->
+                <div class="app-pane-fixed"></div>
+                
+                <!-- Sliding pane -->
+                <div id="app-pane-sliding" class="app-pane-sliding">
+                  <div class="pane-glass-inner"></div>
+                  <div class="pane-handle-inner"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="visual-status-labels">
+              <span class="v-label">창문 개방도: <strong id="v-window-text">0%</strong></span>
+              <span class="v-label">블라인드: <strong id="v-blind-text">열림</strong></span>
+              <span class="v-label">환기팬: <strong id="v-fan-text" style="color: #64748B;">OFF</strong></span>
+            </div>
+          </div>
+
+          <!-- Manual controls card -->
+          <div class="app-card control-card">
+            <h3 class="card-title">기기 직접 제어 (Actuators)</h3>
+            
+            <div class="control-row-group">
+              <!-- Auto control toggle switch -->
+              <div class="app-ctrl-row">
+                <span class="ctrl-label">자동 제어 모드 (AUTO)</span>
+                <label class="switch">
+                  <input type="checkbox" id="app-toggle-auto" checked onchange="appToggleAutoMode()">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              
+              <!-- Window opening control -->
+              <div class="app-ctrl-row flex-column">
+                <span class="ctrl-sublabel">창문 개방도 설정</span>
+                <div class="ctrl-btn-grid button-group-6" id="app-window-btn-group">
+                  <button class="btn-ctrl active" onclick="appSetWindow(0)">0%</button>
+                  <button class="btn-ctrl" onclick="appSetWindow(20)">20%</button>
+                  <button class="btn-ctrl" onclick="appSetWindow(40)">40%</button>
+                  <button class="btn-ctrl" onclick="appSetWindow(60)">60%</button>
+                  <button class="btn-ctrl" onclick="appSetWindow(80)">80%</button>
+                  <button class="btn-ctrl" onclick="appSetWindow(100)">100%</button>
+                </div>
+              </div>
+              
+              <!-- Blinds control -->
+              <div class="app-ctrl-row flex-column">
+                <span class="ctrl-sublabel">블라인드 설정</span>
+                <div class="ctrl-btn-grid button-group-3" id="app-blind-btn-group">
+                  <button class="btn-ctrl active" id="app-btn-blind-open" onclick="appSetBlind('open')">열기</button>
+                  <button class="btn-ctrl" id="app-btn-blind-half" onclick="appSetBlind('half')">절반</button>
+                  <button class="btn-ctrl" id="app-btn-blind-closed" onclick="appSetBlind('closed')">닫기</button>
+                </div>
+              </div>
+              
+              <!-- Fan control -->
+              <div class="app-ctrl-row">
+                <span class="ctrl-label">환기팬 작동 (Fan)</span>
+                <div class="manual-buttons" id="app-fan-btn-group">
+                  <button class="btn btn-xs btn-ctrl active" id="app-btn-fan-off" onclick="appSetFan(false)">OFF</button>
+                  <button class="btn btn-xs btn-ctrl" id="app-btn-fan-on" onclick="appSetFan(true)">ON</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scenario list -->
+          <div class="app-card scenario-card">
+            <h3 class="card-title">자동제어 시나리오 체험</h3>
+            <p style="font-size: 0.78rem; color: #94A3B8; margin-bottom: 14px;">상황별 시나리오를 주입하여 자율 제어 반응을 시뮬레이션합니다.</p>
+            <div class="app-scenario-grid">
+              <button class="btn-scenario-app" id="btn-scen-afternoon" onclick="appTriggerScenario('afternoon')">☀️ 더운 오후</button>
+              <button class="btn-scenario-app" id="btn-scen-dust" onclick="appTriggerScenario('dust')">😷 미세먼지 발생</button>
+              <button class="btn-scenario-app" id="btn-scen-rain" onclick="appTriggerScenario('rain')">🌧️ 갑작스러운 비</button>
+              <button class="btn-scenario-app" id="btn-scen-outing" onclick="appTriggerScenario('outing')">👜 외출 모드</button>
+              <button class="btn-scenario-app" id="btn-scen-sleep" onclick="appTriggerScenario('sleep')">🌙 취침 모드</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 2: Tab contents -->
+        <section id="app-tab-panel" class="app-panel tab-panel">
+          
+          <!-- TAB 1: HOME (Dashboard & AI Recommendation) -->
+          <div id="tab-home" class="tab-content-pane active">
+            <div class="dashboard-header-container">
+              <h2 class="tab-pane-title">스마트홈 대시보드</h2>
+              <p style="font-size: 0.78rem; color: #64748B; margin-bottom: 20px;">우리 집 환경 센서 정보 및 상태 요약</p>
+            </div>
+            
+            <!-- Status Grid -->
+            <div class="app-status-grid">
+              <div class="status-card">
+                <span class="sc-icon">🌡️</span>
+                <span class="sc-label">실내 온도</span>
+                <span class="sc-val" id="app-stat-temp-in">28.4℃</span>
+              </div>
+              <div class="status-card">
+                <span class="sc-icon">💧</span>
+                <span class="sc-label">실내 습도</span>
+                <span class="sc-val" id="app-stat-hum-in">67%</span>
+              </div>
+              <div class="status-card">
+                <span class="sc-icon">⛅</span>
+                <span class="sc-label">실외 온도</span>
+                <span class="sc-val" id="app-stat-temp-out">25.1℃</span>
+              </div>
+              <div class="status-card">
+                <span class="sc-icon">😷</span>
+                <span class="sc-label">미세먼지 농도</span>
+                <span class="sc-val" id="app-stat-dust">좋음 (15 ㎍/㎥)</span>
+              </div>
+              <div class="status-card">
+                <span class="sc-icon">🪟</span>
+                <span class="sc-label">현재 창문 상태</span>
+                <span class="sc-val" id="app-stat-window">닫힘 (0%)</span>
+              </div>
+              <div class="status-card highlight-caution" id="app-stat-comfort-card">
+                <span class="sc-icon">😊</span>
+                <span class="sc-label">예상 실내 쾌적도</span>
+                <span class="sc-val" id="app-stat-comfort">주의</span>
+              </div>
+            </div>
+
+            <!-- AI Recommendation Box -->
+            <div class="app-card ai-rec-card">
+              <div class="rec-header">
+                <span class="ai-sparkle-icon">✦</span>
+                <h3>Eco-Window AI 맞춤 추천</h3>
+              </div>
+              <p class="rec-main-text" id="app-rec-text">
+                현재 실외 온도가 실내보다 3.3℃ 낮고 미세먼지가 좋습니다. 창문을 40% 열어 자연환기하면 냉방 에너지를 절약할 수 있습니다.
+              </p>
+              <div class="rec-details-grid">
+                <div class="rec-det-item">
+                  <span class="det-label">추천 행동</span>
+                  <span class="det-val text-mint" id="app-rec-action">창문 40% 열기</span>
+                </div>
+                <div class="rec-det-item">
+                  <span class="det-label">예상 환기 시간</span>
+                  <span class="det-val" id="app-rec-time">15분</span>
+                </div>
+                <div class="rec-det-item">
+                  <span class="det-label">예상 절약 효과</span>
+                  <span class="det-val text-blue" id="app-rec-savings">냉방 에너지 8% 절감 (예상값)</span>
+                </div>
+              </div>
+              <div class="rec-actions-row">
+                <button class="btn btn-mint" onclick="appExecuteRecommendation()">AI 추천 실행</button>
+                <button class="btn btn-outline-primary" style="border-color: rgba(255,255,255,0.15); color: #94A3B8;" onclick="appDismissRecommendation()">나중에</button>
+              </div>
+              
+              <!-- AI recommendation expansion note -->
+              <div style="font-size: 0.68rem; color: #64748B; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; line-height: 1.4;">
+                ※ 현재 MVP에서는 센서 조건 기반 설명 템플릿으로 구현했으며, 향후 OpenAI API 기반 개인화 추천으로 확장할 예정입니다.
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: AI RECOMMENDATION LIST -->
+          <div id="tab-ai" class="tab-content-pane">
+            <h2 class="tab-pane-title">AI 환기 추천 상세</h2>
+            <p style="font-size: 0.78rem; color: #64748B; margin-bottom: 20px;">지능형 분석 엔진이 기상 상황과 실내 온습도를 대조하여 생성한 환기 추천 목록</p>
+            
+            <div class="ai-insight-list">
+              <div class="app-card ai-rec-card no-margin">
+                <div class="rec-header">
+                  <span class="ai-sparkle-icon">✦</span>
+                  <h3>실외 시원한 기류 활용 환기 (추천 중)</h3>
+                </div>
+                <p class="rec-main-text" id="app-rec-text-tab">
+                  현재 실외 온도가 실내보다 3.3℃ 낮고 미세먼지가 좋습니다. 창문을 40% 열어 자연환기하면 냉방 에너지를 절약할 수 있습니다.
+                </p>
+                <div class="rec-details-grid">
+                  <div class="rec-det-item">
+                    <span class="det-label">추천 행동</span>
+                    <span class="det-val text-mint">창문 40% 열기</span>
+                  </div>
+                  <div class="rec-det-item">
+                    <span class="det-label">예상 환기 시간</span>
+                    <span class="det-val">15분</span>
+                  </div>
+                  <div class="rec-det-item">
+                    <span class="det-label">예상 절약 효과</span>
+                    <span class="det-val text-blue">냉방 에너지 8% 절감 (예상값)</span>
+                  </div>
+                </div>
+                <div class="rec-actions-row">
+                  <button class="btn btn-mint" onclick="appExecuteRecommendation()">AI 추천 실행</button>
+                </div>
+              </div>
+              
+              <div class="app-card rec-log-card" style="margin-top: 20px;">
+                <h4 style="font-family: var(--font-family-title); font-size: 0.95rem; margin-bottom: 12px; color: #FFFFFF;">지난 환기 이력 분석 및 피드백</h4>
+                <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.6;">
+                  최근 7일간 총 12회의 자연 환기가 자율적으로 실행되었습니다. 이로 인해 총 <strong>4.2kWh의 냉방 에너지(가상 시뮬레이션 결과)</strong>가 절약되었으며, 거주자 선호 기온 대조 결과 <strong>쾌적도가 12% 향상(가상 시뮬레이션 결과)</strong>되었습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: ENERGY REPORT -->
+          <div id="tab-report" class="tab-content-pane">
+            <h2 class="tab-pane-title">에너지 리포트</h2>
+            <p style="font-size: 0.78rem; color: #64748B; margin-bottom: 20px;">Eco-Window 자율 환기 구동으로 아낀 일간/주간 에너지 통계</p>
+            
+            <div class="report-cards-grid">
+              <div class="rep-card">
+                <span class="rep-icon">⚡</span>
+                <span class="rep-label">오늘 절약 전력</span>
+                <span class="rep-val text-mint" id="app-rep-power">0.82 kWh</span>
+                <span style="font-size: 0.65rem; color: var(--text-muted); margin-top: 2px;">(시뮬레이션 추정값)</span>
+              </div>
+              <div class="rep-card">
+                <span class="rep-icon">🪙</span>
+                <span class="rep-label">예상 절약 금액</span>
+                <span class="rep-val text-blue" id="app-rep-money">138 원</span>
+                <span style="font-size: 0.65rem; color: var(--text-muted); margin-top: 2px;">(시뮬레이션 추정값)</span>
+              </div>
+              <div class="rep-card">
+                <span class="rep-icon">❄️</span>
+                <span class="rep-label">냉방 사용 감소</span>
+                <span class="rep-val text-mint" id="app-rep-savings-pct">8%</span>
+                <span style="font-size: 0.65rem; color: var(--text-muted); margin-top: 2px;">(시뮬레이션 추정값)</span>
+              </div>
+              <div class="rep-card">
+                <span class="rep-icon">🌱</span>
+                <span class="rep-label">CO₂ 감소량</span>
+                <span class="rep-val text-gradient" id="app-rep-co2">0.38 kg</span>
+                <span style="font-size: 0.65rem; color: var(--text-muted); margin-top: 2px;">(시뮬레이션 추정값)</span>
+              </div>
+            </div>
+            
+            <!-- Bar Chart -->
+            <div class="app-card chart-card-app">
+              <h4 class="chart-app-title">이번 주 일별 전력 절감량 추이 (kWh) <span style="font-size: 0.68rem; color: var(--text-muted); font-weight: normal; margin-left: 6px;">(시뮬레이션 추정값)</span></h4>
+              <div class="app-bar-chart">
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 55%;">
+                    <span class="bar-value">0.45</span>
+                  </div>
+                  <span class="bar-label">월</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 63%;">
+                    <span class="bar-value">0.52</span>
+                  </div>
+                  <span class="bar-label">화</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 73%;">
+                    <span class="bar-value">0.60</span>
+                  </div>
+                  <span class="bar-label">수</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 91%;">
+                    <span class="bar-value">0.75</span>
+                  </div>
+                  <span class="bar-label">목</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill active" style="height: 100%;">
+                    <span class="bar-value">0.82</span>
+                  </div>
+                  <span class="bar-label">금 (오늘)</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 8%; border: 1px dashed rgba(16, 185, 129, 0.3); background-color: transparent;">
+                    <span class="bar-value" style="display:none;">0</span>
+                  </div>
+                  <span class="bar-label">토</span>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-fill" style="height: 8%; border: 1px dashed rgba(16, 185, 129, 0.3); background-color: transparent;">
+                    <span class="bar-value" style="display:none;">0</span>
+                  </div>
+                  <span class="bar-label">일</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SETTINGS -->
+          <div id="tab-settings" class="tab-content-pane">
+            <h2 class="tab-pane-title">서비스 설정</h2>
+            <p style="font-size: 0.78rem; color: #64748B; margin-bottom: 20px;">지능형 자율 제어 조건 및 알림 임계값 설정</p>
+            
+            <div class="app-card settings-card-app">
+              <div class="settings-list-app">
+                <!-- Setting 1 -->
+                <div class="set-row-app">
+                  <div class="set-text">
+                    <span class="set-title">자동 환기 허용</span>
+                    <span class="set-desc">자연 환기 쾌적 기류 판단 시 자동으로 창문을 개방합니다.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="app-set-autovent" checked onchange="appOnSettingsChange()">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                
+                <!-- Setting 2 -->
+                <div class="set-row-app">
+                  <div class="set-text">
+                    <span class="set-title">비 감지 시 자동 닫기</span>
+                    <span class="set-desc">우적 센서가 빗물을 감지하면 강제로 즉각 창문을 차단합니다.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="app-set-autorain" checked onchange="appOnSettingsChange()">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+
+                <!-- Setting 3 -->
+                <div class="set-row-app">
+                  <div class="set-text">
+                    <span class="set-title">미세먼지 나쁨 시 창문 닫기</span>
+                    <span class="set-desc">대기질 API 황사/미세먼지 지수 악화 시 자동 폐쇄합니다.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="app-set-autodust" checked onchange="appOnSettingsChange()">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+
+                <!-- Setting 4 -->
+                <div class="set-row-app flex-column">
+                  <div class="set-text" style="width: 100%; margin-bottom: 12px;">
+                    <span class="set-title">목표 실내 온도 설정</span>
+                    <span class="set-desc">환기 동작을 트리거할 기준 목표 온도를 설정합니다.</span>
+                  </div>
+                  <div class="range-container-app" style="width: 100%;">
+                    <input type="range" id="app-set-target-temp" min="20" max="28" step="0.5" value="24" oninput="appOnTargetTempChange(this.value)">
+                    <div class="range-val-app" style="margin-top: 6px; font-size: 0.85rem; font-family: var(--font-family-code); color: var(--accent-light);">목표 온도: <span id="app-target-temp-val">24.0</span>°C</div>
+                  </div>
+                </div>
+
+                <!-- Setting 5 -->
+                <div class="set-row-app">
+                  <div class="set-text">
+                    <span class="set-title">시스템 푸시 알림 수신</span>
+                    <span class="set-desc">자동 제어 실행 및 기후 차단 상태를 알림으로 수신합니다.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="app-set-push" checked onchange="appOnSettingsChange()">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+      <!-- DEVELOPER SIMULATION ACCORDION DRAWER (COLLAPSED BY DEFAULT) -->
+      <section class="dev-simulation-section">
+        <div class="dev-sim-header" onclick="toggleDevSimCollapse()">
+          <span class="dev-sim-title">🔧 개발자 시뮬레이션 패널 (센서 데이터 주입 및 디바이스 검증)</span>
+          <span class="dev-sim-arrow" id="dev-sim-arrow">▼</span>
+        </div>
+        <div class="dev-sim-content" id="dev-sim-content">
+          <!-- LEFT COLUMN: Sliders -->
+          <div class="dash-panel control-panel" style="background-color: #121824; border: 1px solid rgba(255,255,255,0.06); padding: 18px;">
+            <h4 class="panel-title">가상 환경 센서 입력 (Developer Inputs)</h4>
+            <p class="panel-subtitle" style="margin-bottom: 12px;">슬라이더를 조작하여 실시간 환경 변수 데이터를 보드에 주입합니다.</p>
+            
+            <div class="sliders-group">
+              <div class="slider-item">
+                <div class="slider-info">
+                  <span class="info-label">실외 온도 (DHT11 Outdoor)</span>
+                  <span class="info-value" id="val-temp-out">25.1 °C</span>
+                </div>
+                <input type="range" id="input-temp-out" min="-5" max="40" step="0.5" value="25.1" oninput="updateSimulatorInputs()">
+              </div>
+              
+              <div class="slider-item">
+                <div class="slider-info">
+                  <span class="info-label">실내 온도 (DHT11 Indoor)</span>
+                  <span class="info-value" id="val-temp-in">28.4 °C</span>
+                </div>
+                <input type="range" id="input-temp-in" min="15" max="32" step="0.5" value="28.4" oninput="updateSimulatorInputs()">
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-info">
+                  <span class="info-label">실내 습도 (DHT11 Humidity)</span>
+                  <span class="info-value" id="val-hum-in">67 %</span>
+                </div>
+                <input type="range" id="input-hum-in" min="10" max="100" step="1" value="67" oninput="updateSimulatorInputs()">
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-info">
+                  <span class="info-label">외부 풍속 (API Wind Speed)</span>
+                  <span class="info-value" id="val-wind">3.5 m/s (보통)</span>
+                </div>
+                <input type="range" id="input-wind" min="0" max="25" step="0.5" value="3.5" oninput="updateSimulatorInputs()">
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-info">
+                  <span class="info-label">외부 미세먼지 (Dust API)</span>
+                  <span class="info-value" id="val-dust">15 ㎍/㎥ (좋음)</span>
+                </div>
+                <input type="range" id="input-dust" min="0" max="300" step="1" value="15" oninput="updateSimulatorInputs()">
+              </div>
+
+              <div class="slider-item">
+                <div class="slider-info">
+                  <span class="info-label">우적 센서 감지값 (Rain Sensor Analog)</span>
+                  <span class="info-value" id="val-rain">건조 상태 (4095)</span>
+                </div>
+                <input type="range" id="input-rain" min="500" max="4095" step="5" value="4095" oninput="updateSimulatorInputs()">
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: OLED & Charts & Console Terminal -->
+          <div class="dash-panel output-panel" style="background-color: #121824; border: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 16px; padding: 18px;">
+            <div class="hardware-row" style="margin-bottom: 0;">
+              <!-- Servo angle degree indicator -->
+              <div class="hw-component" style="background-color: #0B0F19; border: 1px solid rgba(255,255,255,0.04); padding: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <h5 class="hw-title">ESP32 + SG90 서보모터 (각도 검증)</h5>
+                <div class="servo-angle-display" style="margin-top: 15px; font-size: 1.05rem;">
+                  <strong id="servo-angle" class="text-mint">0° (완전히 닫힘)</strong>
+                </div>
+                <div style="font-size: 0.72rem; color: #64748B; margin-top: 10px; text-align: center;">
+                  실제 서보모터의 물리 제어각
+                </div>
+              </div>
+
+              <!-- OLED Screen simulator -->
+              <div class="hw-component" style="background-color: #0B0F19; border: 1px solid rgba(255,255,255,0.04); padding: 12px;">
+                <h5 class="hw-title">SSD1306 0.96" OLED 디스플레이</h5>
+                <div class="oled-screen" style="height: 90px; padding: 6px 10px; font-size: 0.65rem;">
+                  <div class="oled-content">
+                    <div class="oled-header-line" style="font-size: 0.68rem; margin-bottom: 2px;">ECO-WINDOW MVP</div>
+                    <div class="oled-text-line" id="oled-line-1">IN: 28.4C | OUT: 25.1C</div>
+                    <div class="oled-text-line" id="oled-line-2">RAIN: DRY | WIND: 3.5m/s</div>
+                    <div class="oled-text-line" id="oled-line-3">SG90: 0 DEG (0%)</div>
+                    <div class="oled-text-line oled-status" id="oled-line-4" style="font-size: 0.62rem; padding: 1px 3px;">MODE: AUTO_CLOSE</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SVG Live comparisons -->
+            <div class="chart-panel" style="margin-bottom: 0; padding: 12px; background-color: #0B0F19;">
+              <h5 class="hw-title" style="margin-bottom: 8px;">실시간 2채널 온습도 센서 비교 그래프</h5>
+              <div class="svg-chart-container" style="padding: 4px; background-color: #121824;">
+                <svg class="trend-chart" id="live-trend-svg" viewBox="0 0 400 90" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="40" y1="15" x2="380" y2="15" stroke="#1B263B" stroke-dasharray="2"/>
+                  <line x1="40" y1="45" x2="380" y2="45" stroke="#1B263B" stroke-dasharray="2"/>
+                  <line x1="40" y1="75" x2="380" y2="75" stroke="#1B263B" stroke-dasharray="2"/>
+                  <text x="30" y="18" fill="#8892B0" font-size="8" text-anchor="end">40°C</text>
+                  <text x="30" y="48" fill="#8892B0" font-size="8" text-anchor="end">25°C</text>
+                  <text x="30" y="78" fill="#8892B0" font-size="8" text-anchor="end">10°C</text>
+                  <path id="chart-out-path" d="" fill="none" stroke="#00F2FE" stroke-width="2" stroke-linecap="round"/>
+                  <path id="chart-in-path" d="" fill="none" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Terminal logs -->
+            <div class="console-panel" style="padding: 12px; background-color: #05080E; flex: 1;">
+              <div class="console-header">
+                <span>Firebase / ESP32 CLI 로그 터미널</span>
+                <span class="console-clear" onclick="clearConsole()">지우기</span>
+              </div>
+              <div class="console-output" id="console-terminal" style="height: 70px;">
+                <div class="log-line text-yellow">[SYSTEM] Firebase DB sync active (polling interval: 1000ms)...</div>
+                <div class="log-line text-green">[ESP32] Hardware boot completed. Wi-Fi connected! IP: 192.168.0.45</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- App Sticky Bottom Navigation -->
+      <nav class="app-bottom-nav">
+        <button class="nav-item active" id="btn-nav-home" onclick="appSwitchTab('home')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">홈</span>
+        </button>
+        <button class="nav-item" id="btn-nav-control" onclick="appSwitchTab('control')">
+          <span class="nav-icon">🪟</span>
+          <span class="nav-text">제어</span>
+        </button>
+        <button class="nav-item" id="btn-nav-ai" onclick="appSwitchTab('ai')">
+          <span class="nav-icon">✦</span>
+          <span class="nav-text">AI 추천</span>
+        </button>
+        <button class="nav-item" id="btn-nav-report" onclick="appSwitchTab('report')">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">리포트</span>
+        </button>
+        <button class="nav-item" id="btn-nav-settings" onclick="appSwitchTab('settings')">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">설정</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div id="app-toast" class="app-toast">시뮬레이션 제어 완료</div>
+  </div>
+
+  <!-- App Logic JS -->
+  <script src="app.js"></script>
+</body>
+</html>
